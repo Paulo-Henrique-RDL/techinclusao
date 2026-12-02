@@ -24,7 +24,7 @@ import css303 from "./css3-03.js";
 import css304 from "./css3-04.js";
 import css305 from "./css3-05.js";
 
-export const questionBanksByLesson = {
+const bancos = {
   "word-01": word01,
   "word-02": word02,
   "word-03": word03,
@@ -51,6 +51,14 @@ export const questionBanksByLesson = {
   "css3-04": css304,
   "css3-05": css305,
 };
+
+// Os arquivos repetem q1..q5; o id recebe a aula para ser único na prova do módulo.
+export const questionBanksByLesson = Object.fromEntries(
+  Object.entries(bancos).map(([lessonId, questions]) => [
+    lessonId,
+    questions.map((question) => ({ ...question, id: `${lessonId}-${question.id}` })),
+  ])
+);
 
 export function getModuleQuestionBank(courseModule) {
   return courseModule.lessons.flatMap((lesson) => questionBanksByLesson[lesson.id]);

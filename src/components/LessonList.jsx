@@ -29,14 +29,14 @@ export function LessonList({ courseModule, state }) {
   const theme = moduleTheme[courseModule.id];
 
   return (
-    <ol className="border-t border-line">
+    <ol className="border-t border-line lg:grid lg:auto-rows-fr">
       {courseModule.lessons.map((lesson, index) => {
         const approved = isLessonApproved(state, courseModule.id, lesson.id);
         const unlocked = isLessonUnlocked(state, courseModule.id, lesson.id);
 
         const marker = (
           <span
-            className={`flex h-11 w-11 shrink-0 items-center justify-center border font-mono text-sm font-medium ${
+            className={`flex h-12 w-12 shrink-0 items-center justify-center border font-mono text-base font-medium ${
               approved
                 ? `${theme.fill} border-transparent text-white`
                 : unlocked
@@ -52,8 +52,8 @@ export function LessonList({ courseModule, state }) {
           <>
             {marker}
             <span className="min-w-0 flex-1">
-              <span className="block font-medium text-ink">{lesson.titulo}</span>
-              <span className="mt-0.5 block text-xs text-muted">
+              <span className="block text-lg font-medium text-ink">{lesson.titulo}</span>
+              <span className="mt-0.5 block text-sm text-muted">
                 {approved ? "Concluída" : unlocked ? "Disponível" : "Conclua a aula anterior"}
               </span>
             </span>
@@ -65,12 +65,12 @@ export function LessonList({ courseModule, state }) {
             {unlocked ? (
               <Link
                 to={`/modulo/${courseModule.id}/aula/${lesson.id}`}
-                className="flex items-center gap-4 bg-surface px-4 py-3 transition-colors hover:bg-canvas"
+                className="flex items-center h-full gap-4 bg-surface px-4 py-3 transition-colors hover:bg-canvas"
               >
                 {body}
               </Link>
             ) : (
-              <div aria-disabled="true" className="flex items-center gap-4 bg-surface/60 px-4 py-3">
+              <div aria-disabled="true" className="flex items-center h-full gap-4 bg-surface/60 px-4 py-3">
                 {body}
               </div>
             )}

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { COURSE } from "../data/course.js";
+import { IconeCurso } from "./IconeCurso.jsx";
 import { moduleTheme } from "../styles/moduleTheme.js";
 import {
   countApprovedLessons,
@@ -27,7 +28,7 @@ function Cell({ label, state, theme, title }) {
   return (
     <span
       title={title}
-      className={`flex h-8 w-8 items-center justify-center border font-mono text-xs font-medium ${cellClasses(state, theme)}`}
+      className={`flex h-9 w-9 lg:h-11 lg:w-11 items-center justify-center border font-mono text-sm font-medium ${cellClasses(state, theme)}`}
     >
       {label}
     </span>
@@ -48,8 +49,8 @@ function examCellState(state, moduleId) {
 
 export function Grade({ state }) {
   return (
-    <ol className="border-t border-line">
-      {COURSE.modules.map((courseModule, index) => {
+    <ol className="border-t border-line lg:grid lg:flex-1 lg:auto-rows-fr">
+      {COURSE.modules.map((courseModule) => {
         const theme = moduleTheme[courseModule.id];
         const status = getModuleStatus(state, courseModule.id);
         const approved = countApprovedLessons(state, courseModule.id);
@@ -58,23 +59,21 @@ export function Grade({ state }) {
           <li key={courseModule.id} className="border-b border-line">
             <Link
               to={`/modulo/${courseModule.id}`}
-              className="flex flex-col gap-4 bg-surface px-4 py-5 transition-colors hover:bg-canvas sm:flex-row sm:items-center sm:gap-6 sm:px-6"
+              className="flex h-full flex-col gap-4 bg-surface px-4 py-5 lg:py-2 transition-colors hover:bg-canvas md:flex-row md:items-center md:gap-6 sm:px-6"
             >
               <span
                 aria-hidden="true"
                 className={`hidden w-1.5 self-stretch sm:block ${theme.fill}`}
               />
 
-              <div className="min-w-0 flex-1">
-                <div className="flex items-baseline gap-3">
-                  <span className={`font-mono text-xs ${theme.text}`}>
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h2 className={`font-display text-xl font-bold tracking-tight ${theme.text}`}>
+              <div className="flex min-w-0 flex-1 items-center gap-4">
+                <IconeCurso id={courseModule.id} className="h-14 w-14 lg:h-16 lg:w-16" />
+                <div className="min-w-0">
+                  <h2 className={`font-display text-2xl font-bold tracking-tight ${theme.text}`}>
                     {courseModule.titulo}
                   </h2>
+                  <p className="mt-1 text-base text-muted">{courseModule.resumo}</p>
                 </div>
-                <p className="mt-1 text-sm text-muted">{courseModule.resumo}</p>
               </div>
 
               <div className="flex items-center gap-3">
@@ -99,11 +98,11 @@ export function Grade({ state }) {
               </div>
 
               <div className="sm:w-40 sm:text-right">
-                <p className="font-mono text-xs text-muted">
+                <p className="font-mono text-sm text-muted">
                   {approved} de {courseModule.lessons.length} aulas
                 </p>
                 <p
-                  className={`text-sm font-medium ${
+                  className={`text-base font-medium ${
                     status === "completed"
                       ? "text-success"
                       : status === "retake"

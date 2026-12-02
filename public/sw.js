@@ -1,4 +1,4 @@
-const CACHE_NAME = "techinclusao-shell-v1";
+const CACHE_NAME = "techinclusao-shell-v2";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(self.skipWaiting());
@@ -16,6 +16,22 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) {
+    return;
+  }
+
+  // Páginas vêm da rede primeiro, para uma nova versão do site valer já no próximo acesso.
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)));
+          }
+          return response;
+        })
+        .catch(async () => (await caches.match(request)) ?? (await caches.match("/")) ?? Response.error())
+    );
     return;
   }
 

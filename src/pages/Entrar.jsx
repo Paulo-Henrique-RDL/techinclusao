@@ -37,9 +37,9 @@ export default function Entrar() {
   }
 
   return (
-    <div className="mx-auto flex min-h-[75vh] max-w-md flex-col justify-center gap-6 px-4">
+    <div className="mx-auto flex min-h-[75vh] w-full max-w-md flex-col justify-center gap-6 px-4 py-6 lg:min-h-0 lg:flex-1 lg:gap-5 lg:py-2">
       <div>
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
+        <p className="font-mono text-sm uppercase tracking-[0.2em] text-muted">
           Projeto de extensão · Capacitação digital
         </p>
         <h1 className="mt-2 font-display text-4xl font-black leading-[1.05] tracking-tight text-ink">
@@ -55,7 +55,7 @@ export default function Entrar() {
       <form onSubmit={handleSubmit} className="flex flex-col gap-3">
         {cadastrando && (
           <div>
-            <label htmlFor="nome" className="mb-1 block text-sm text-muted">
+            <label htmlFor="nome" className="mb-1 block text-base text-muted">
               Seu nome
             </label>
             <input
@@ -71,7 +71,7 @@ export default function Entrar() {
         )}
 
         <div>
-          <label htmlFor="email" className="mb-1 block text-sm text-muted">
+          <label htmlFor="email" className="mb-1 block text-base text-muted">
             E-mail
           </label>
           <input
@@ -87,7 +87,7 @@ export default function Entrar() {
         </div>
 
         <div>
-          <label htmlFor="senha" className="mb-1 block text-sm text-muted">
+          <label htmlFor="senha" className="mb-1 block text-base text-muted">
             Senha
           </label>
           <input
@@ -104,7 +104,7 @@ export default function Entrar() {
         </div>
 
         {erro && (
-          <p role="alert" className="border border-alert bg-surface px-4 py-3 text-sm text-alert">
+          <p role="alert" className="border border-alert bg-surface px-4 py-3 text-base text-alert">
             {erro}
           </p>
         )}
@@ -118,7 +118,7 @@ export default function Entrar() {
         </button>
       </form>
 
-      <p className="text-sm text-muted">
+      <p className="text-base text-muted">
         {cadastrando ? "Já tem uma conta? " : "Ainda não tem conta? "}
         <Link
           to={cadastrando ? "/entrar" : "/criar-conta"}
@@ -128,7 +128,7 @@ export default function Entrar() {
         </Link>
       </p>
 
-      <p className="border-t border-line pt-4 text-xs text-muted">
+      <p className="border-t border-line pt-4 text-sm text-muted">
         Enquanto a plataforma não tem servidor, sua conta e seu progresso ficam guardados neste
         navegador. Não use uma senha que você usa em outro lugar.
       </p>

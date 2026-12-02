@@ -23,6 +23,25 @@ export default {
         body: ["Inter", "system-ui", "sans-serif"],
         mono: ["IBM Plex Mono", "ui-monospace", "monospace"],
       },
+      keyframes: {
+        surgir: {
+          from: { opacity: "0", transform: "translateY(10px)" },
+          to: { opacity: "1", transform: "none" },
+        },
+        "entrar-direita": {
+          from: { opacity: "0", transform: "translateX(32px)" },
+          to: { opacity: "1", transform: "none" },
+        },
+        "entrar-esquerda": {
+          from: { opacity: "0", transform: "translateX(-32px)" },
+          to: { opacity: "1", transform: "none" },
+        },
+      },
+      animation: {
+        surgir: "surgir 320ms ease-out both",
+        "entrar-direita": "entrar-direita 300ms ease-out both",
+        "entrar-esquerda": "entrar-esquerda 300ms ease-out both",
+      },
       borderRadius: {
         DEFAULT: "3px",
         md: "5px",
