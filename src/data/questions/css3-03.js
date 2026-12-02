@@ -9,6 +9,8 @@ export default [
       { id: "d", texto: "Os formatos de vídeo suportados" },
     ],
     correta: "a",
+    explicacao:
+      "No CSS, cada elemento é tratado como uma caixa. De dentro para fora, ela tem conteúdo, preenchimento, borda e margem.",
   },
   {
     id: "q2",
@@ -20,6 +22,8 @@ export default [
       { id: "d", texto: "O tamanho da fonte" },
     ],
     correta: "a",
+    explicacao:
+      "O padding é o espaço dentro da caixa, entre o conteúdo e a borda. O espaço de fora, até os vizinhos, é a margin.",
   },
   {
     id: "q3",
@@ -31,6 +35,8 @@ export default [
       { id: "d", texto: "O idioma da página" },
     ],
     correta: "a",
+    explicacao:
+      "A margin é o espaço do lado de fora da borda e afasta o elemento dos vizinhos. O espaço interno é o padding.",
   },
   {
     id: "q4",
@@ -42,6 +48,8 @@ export default [
       { id: "d", texto: "Criar um link" },
     ],
     correta: "a",
+    explicacao:
+      "A border desenha uma linha em volta do elemento, entre o padding e a margin. Ela não muda a fonte nem cria links.",
   },
   {
     id: "q5",
@@ -53,5 +61,7 @@ export default [
       { id: "d", texto: "O tipo de fonte" },
     ],
     correta: "a",
+    explicacao:
+      "width define a largura, e height define a altura. Para mudar a posição ou a cor do texto, usamos outras propriedades.",
   },
 ];

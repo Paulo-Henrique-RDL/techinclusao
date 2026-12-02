@@ -9,6 +9,8 @@ export default [
       { id: "d", texto: "Reduzir o número de colunas" },
     ],
     correta: "a",
+    explicacao:
+      "O gráfico transforma números em imagem e facilita a comparação. Ele não corrige fórmulas, não protege a planilha e não remove colunas.",
   },
   {
     id: "q2",
@@ -20,6 +22,8 @@ export default [
       { id: "d", texto: "Uma fórmula matemática" },
     ],
     correta: "a",
+    explicacao:
+      "No gráfico de pizza, o círculo é o total e cada fatia é uma parte dele. Para mostrar a evolução ao longo de anos, o gráfico de linhas é mais indicado.",
   },
   {
     id: "q3",
@@ -31,6 +35,8 @@ export default [
       { id: "d", texto: "Formatar números como moeda" },
     ],
     correta: "a",
+    explicacao:
+      "As colunas ou barras deixam fácil ver qual categoria tem o valor maior ou menor. Por exemplo, as vendas de cada loja.",
   },
   {
     id: "q4",
@@ -42,6 +48,8 @@ export default [
       { id: "d", texto: "Apenas copiando de outro programa" },
     ],
     correta: "a",
+    explicacao:
+      "Selecione os dados, abra a aba Inserir e escolha o tipo de gráfico. O próprio Excel monta o desenho para você.",
   },
   {
     id: "q5",
@@ -53,5 +61,7 @@ export default [
       { id: "d", texto: "Proteger a planilha" },
     ],
     correta: "a",
+    explicacao:
+      "A formatação condicional muda a aparência das células que seguem uma regra. Por exemplo, pode pintar de vermelho os valores negativos.",
   },
 ];

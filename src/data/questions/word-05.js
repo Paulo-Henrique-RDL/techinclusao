@@ -9,6 +9,8 @@ export default [
       { id: "d", texto: "Criar tabelas" },
     ],
     correta: "a",
+    explicacao:
+      "O corretor aponta palavras que podem estar escritas de forma errada e sugere correções. Ele pode falhar, por isso vale reler o texto.",
   },
   {
     id: "q2",
@@ -20,6 +22,8 @@ export default [
       { id: "d", texto: "Trocar o nome do autor sem avisar" },
     ],
     correta: "a",
+    explicacao:
+      "Reler com calma ajuda a achar erros antes que outras pessoas vejam o documento. Apagar o conteúdo ou a formatação só estragaria o trabalho.",
   },
   {
     id: "q3",
@@ -31,6 +35,8 @@ export default [
       { id: "d", texto: "Enviar um e-mail automaticamente" },
     ],
     correta: "a",
+    explicacao:
+      "O PDF mantém a aparência do documento em diferentes aparelhos e ajuda a evitar mudanças sem querer. O arquivo original do Word não é apagado.",
   },
   {
     id: "q4",
@@ -42,6 +48,8 @@ export default [
       { id: "d", texto: "Revisão > Ortografia" },
     ],
     correta: "a",
+    explicacao:
+      "As opções Salvar como e Exportar ficam no menu Arquivo e permitem gerar um PDF. As outras opções cuidam de imagens, cores ou ortografia.",
   },
   {
     id: "q5",
@@ -53,5 +61,7 @@ export default [
       { id: "d", texto: "Enviar o documento por e-mail automaticamente" },
     ],
     correta: "a",
+    explicacao:
+      "Com o Controlar Alterações ligado, o Word marca o que foi incluído ou apagado. Depois, é possível aceitar ou rejeitar cada mudança.",
   },
 ];

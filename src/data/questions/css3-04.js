@@ -9,6 +9,8 @@ export default [
       { id: "d", texto: "layout: flex" },
     ],
     correta: "a",
+    explicacao:
+      "O Flexbox é ativado com display: flex no elemento que contém os itens. As outras opções não são válidas no CSS.",
   },
   {
     id: "q2",
@@ -20,6 +22,8 @@ export default [
       { id: "d", texto: "A borda dos itens" },
     ],
     correta: "a",
+    explicacao:
+      "justify-content alinha os itens ao longo do eixo principal. Na direção padrão, em linha, esse eixo é o horizontal.",
   },
   {
     id: "q3",
@@ -31,6 +35,8 @@ export default [
       { id: "d", texto: "A cor de fundo da página" },
     ],
     correta: "a",
+    explicacao:
+      "align-items alinha os itens no eixo que cruza o principal. Com os itens em linha, esse eixo é o vertical.",
   },
   {
     id: "q4",
@@ -42,6 +48,8 @@ export default [
       { id: "d", texto: "Enviar formulários" },
     ],
     correta: "a",
+    explicacao:
+      "O Flexbox ajuda a alinhar itens e a dividir o espaço entre eles. Ele cuida só da organização visual da página.",
   },
   {
     id: "q5",
@@ -53,5 +61,7 @@ export default [
       { id: "d", texto: "O idioma da página" },
     ],
     correta: "a",
+    explicacao:
+      "flex-direction define a direção dos itens: row coloca em linha e column coloca em coluna. Cor e tamanho da letra usam outras propriedades.",
   },
 ];

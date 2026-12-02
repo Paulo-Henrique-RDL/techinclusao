@@ -9,6 +9,8 @@ export default [
       { id: "d", texto: "Só funciona em fórmulas" },
     ],
     correta: "a",
+    explicacao:
+      "Selecione a célula e clique no botão de negrito, na aba Página Inicial. Escrever em letras maiúsculas não deixa o texto em negrito.",
   },
   {
     id: "q2",
@@ -20,6 +22,8 @@ export default [
       { id: "d", texto: "Salvar a planilha" },
     ],
     correta: "a",
+    explicacao:
+      "A cor de fundo chama a atenção para células importantes. Ela muda só a aparência: não corrige fórmulas nem ordena os dados.",
   },
   {
     id: "q3",
@@ -31,6 +35,8 @@ export default [
       { id: "d", texto: "Não é possível ajustar colunas" },
     ],
     correta: "a",
+    explicacao:
+      "Arraste a borda direita do cabeçalho da coluna, perto da letra, até o conteúdo caber. Não é preciso apagar a coluna.",
   },
   {
     id: "q4",
@@ -42,6 +48,8 @@ export default [
       { id: "d", texto: "Ordenar colunas" },
     ],
     correta: "a",
+    explicacao:
+      "O formato Moeda mostra o número como dinheiro, por exemplo R$ 10,00. O valor continua sendo um número e pode ser usado em contas.",
   },
   {
     id: "q5",
@@ -53,5 +61,7 @@ export default [
       { id: "d", texto: "Proteger a planilha com senha" },
     ],
     correta: "a",
+    explicacao:
+      "Mesclar transforma células vizinhas em uma só, o que é útil para títulos. Cuidado: se várias tiverem conteúdo, o Excel mantém só o da célula superior esquerda.",
   },
 ];

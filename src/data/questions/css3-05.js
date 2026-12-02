@@ -9,6 +9,8 @@ export default [
       { id: "d", texto: "Ele não usa CSS" },
     ],
     correta: "a",
+    explicacao:
+      "Um site responsivo se ajusta ao tamanho da tela, do celular ao computador. Isso não quer dizer que ele carregue mais rápido, e esse ajuste é feito com CSS.",
   },
   {
     id: "q2",
@@ -20,6 +22,8 @@ export default [
       { id: "d", texto: "Validar um formulário" },
     ],
     correta: "a",
+    explicacao:
+      "A media query aplica estilos quando uma condição é atendida, como uma largura de tela. Por exemplo, pode deixar o menu diferente no celular.",
   },
   {
     id: "q3",
@@ -31,6 +35,8 @@ export default [
       { id: "d", texto: "Não há relação com acessibilidade" },
     ],
     correta: "a",
+    explicacao:
+      "Para muitas pessoas, o celular é mais fácil de ter do que um computador, e pode ser o único meio de acessar a internet. Por isso, os sites devem funcionar bem nele.",
   },
   {
     id: "q4",
@@ -42,6 +48,8 @@ export default [
       { id: "d", texto: "Criar animações" },
     ],
     correta: "a",
+    explicacao:
+      "A meta tag viewport faz a página usar a largura da tela do aparelho. Sem ela, o site pode aparecer muito pequeno no celular.",
   },
   {
     id: "q5",
@@ -53,5 +61,7 @@ export default [
       { id: "d", texto: "Remover a necessidade de CSS" },
     ],
     correta: "a",
+    explicacao:
+      "Unidades relativas se ajustam a uma referência: % costuma seguir o elemento de fora, e rem segue a letra base da página. Assim, o layout fica mais flexível.",
   },
 ];

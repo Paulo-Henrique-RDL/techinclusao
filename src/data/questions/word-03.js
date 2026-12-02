@@ -9,6 +9,8 @@ export default [
       { id: "d", texto: "Não é possível inserir imagens no Word" },
     ],
     correta: "a",
+    explicacao:
+      "Na aba Inserir, use a opção Imagens para escolher a figura. Copiar e colar também funciona, mas não é o único jeito. Já a opção Imprimir envia o documento para o papel.",
   },
   {
     id: "q2",
@@ -20,6 +22,8 @@ export default [
       { id: "d", texto: "Salvar o documento automaticamente" },
     ],
     correta: "a",
+    explicacao:
+      "A tabela divide as informações em linhas e colunas, o que facilita ler e comparar. Ela não corrige nem salva o texto.",
   },
   {
     id: "q3",
@@ -31,6 +35,8 @@ export default [
       { id: "d", texto: "Contar caracteres" },
     ],
     correta: "a",
+    explicacao:
+      "Os marcadores colocam um símbolo antes de cada item e deixam a lista fácil de ler. São úteis quando a ordem dos itens não importa.",
   },
   {
     id: "q4",
@@ -42,6 +48,8 @@ export default [
       { id: "d", texto: "A de marcadores é só para imagens" },
     ],
     correta: "a",
+    explicacao:
+      "A lista numerada usa uma sequência, como 1, 2 e 3, e é boa para passos em ordem. A lista com marcadores usa símbolos. As duas funcionam em textos comuns.",
   },
   {
     id: "q5",
@@ -53,5 +61,7 @@ export default [
       { id: "d", texto: "Pelo corretor ortográfico" },
     ],
     correta: "a",
+    explicacao:
+      "Na aba Inserir, o botão Formas oferece círculos, setas, retângulos e outros desenhos. O corretor ortográfico só cuida da escrita.",
   },
 ];

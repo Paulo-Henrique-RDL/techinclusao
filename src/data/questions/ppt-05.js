@@ -9,6 +9,8 @@ export default [
       { id: "d", texto: "Desligar o computador" },
     ],
     correta: "a",
+    explicacao:
+      "Ensaiar dá mais segurança, e revisar ajuda a achar erros a tempo. As anotações podem ajudar durante a fala, então não há motivo para apagá-las.",
   },
   {
     id: "q2",
@@ -20,6 +22,8 @@ export default [
       { id: "d", texto: "Salvar a apresentação em outro formato" },
     ],
     correta: "a",
+    explicacao:
+      "As anotações guardam lembretes para quem apresenta. No modo do apresentador, elas aparecem só na tela dessa pessoa, e o público vê apenas o slide.",
   },
   {
     id: "q3",
@@ -31,6 +35,8 @@ export default [
       { id: "d", texto: "Uma planilha de dados" },
     ],
     correta: "a",
+    explicacao:
+      "Essa tela costuma mostrar o slide atual, o próximo e as anotações. Assim, quem apresenta se prepara para o que vem depois.",
   },
   {
     id: "q4",
@@ -42,6 +48,8 @@ export default [
       { id: "d", texto: "Não explicar nada, só ler o slide" },
     ],
     correta: "a",
+    explicacao:
+      "Palavras simples ajudam quem ainda não conhece o assunto. Falar rápido, usar muitos termos técnicos ou só ler o slide dificulta entender.",
   },
   {
     id: "q5",
@@ -53,5 +61,7 @@ export default [
       { id: "d", texto: "Não é possível compartilhar de outra forma" },
     ],
     correta: "a",
+    explicacao:
+      "PDF e vídeo podem ser abertos em outros programas, sem o PowerPoint. Enviar só o nome do arquivo não envia o conteúdo.",
   },
 ];

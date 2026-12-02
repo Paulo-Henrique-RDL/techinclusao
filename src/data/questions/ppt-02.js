@@ -9,6 +9,8 @@ export default [
       { id: "d", texto: "Reiniciando o programa" },
     ],
     correta: "a",
+    explicacao:
+      "O botão Novo Slide, na aba Página Inicial, inclui um slide na apresentação. Não é preciso copiar de outro arquivo nem reiniciar o programa.",
   },
   {
     id: "q2",
@@ -20,6 +22,8 @@ export default [
       { id: "d", texto: "Salvar a apresentação" },
     ],
     correta: "a",
+    explicacao:
+      "A caixa de texto permite escrever e colocar o texto onde você quiser no slide. Ela não faz contas nem salva o arquivo.",
   },
   {
     id: "q3",
@@ -31,6 +35,8 @@ export default [
       { id: "d", texto: "Apenas imprimindo o slide" },
     ],
     correta: "a",
+    explicacao:
+      "Na aba Inserir, use a opção Imagens para escolher a figura. Digitar o nome do arquivo só escreve esse nome no slide.",
   },
   {
     id: "q4",
@@ -42,6 +48,8 @@ export default [
       { id: "d", texto: "Não existe essa opção no PowerPoint" },
     ],
     correta: "a",
+    explicacao:
+      "No PowerPoint e no Word, o botão Tabela fica na aba Inserir. Nos dois, você escolhe quantas linhas e colunas quer.",
   },
   {
     id: "q5",
@@ -53,5 +61,7 @@ export default [
       { id: "d", texto: "Não é possível inserir gráficos" },
     ],
     correta: "a",
+    explicacao:
+      "O PowerPoint cria gráficos pela aba Inserir e também aceita gráficos copiados do Excel. Não é preciso desenhar à mão.",
   },
 ];

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { COURSE } from "../data/course.js";
+import { IconeAprovado } from "./IconesStatus.jsx";
 import { IconeCurso } from "./IconeCurso.jsx";
 import { moduleTheme } from "../styles/moduleTheme.js";
 import {
@@ -102,14 +103,15 @@ export function Grade({ state }) {
                   {approved} de {courseModule.lessons.length} aulas
                 </p>
                 <p
-                  className={`text-base font-medium ${
+                  className={`flex items-center gap-1.5 text-base font-medium md:justify-end ${
                     status === "completed"
-                      ? "text-success"
+                      ? theme.text
                       : status === "retake"
                         ? "text-alert"
                         : "text-ink"
                   }`}
                 >
+                  {status === "completed" && <IconeAprovado className="h-5 w-5" />}
                   {statusLabel[status]}
                 </p>
               </div>

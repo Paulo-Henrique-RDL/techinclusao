@@ -41,7 +41,7 @@ export default function Home() {
           {isCourseComplete(state) ? (
             <Link
               to="/conclusao"
-              className="min-h-11 rounded bg-success px-6 py-3 font-display font-bold text-white transition-opacity hover:opacity-90"
+              className="min-h-11 rounded bg-ink px-6 py-3 font-display font-bold text-white transition-opacity hover:opacity-90"
             >
               Ver conclusão do curso
             </Link>

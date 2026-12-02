@@ -9,6 +9,8 @@ export default [
       { id: "d", texto: "Editar fotos" },
     ],
     correta: "a",
+    explicacao:
+      "O Excel organiza dados em linhas e colunas e faz cálculos com eles. Para textos longos, slides e fotos, há programas mais indicados.",
   },
   {
     id: "q2",
@@ -20,6 +22,8 @@ export default [
       { id: "d", texto: "Rodapé" },
     ],
     correta: "a",
+    explicacao:
+      "Célula é o espaço em que uma linha e uma coluna se cruzam. Por exemplo, a célula B3 fica na coluna B e na linha 3.",
   },
   {
     id: "q3",
@@ -31,6 +35,8 @@ export default [
       { id: "d", texto: "Apenas números" },
     ],
     correta: "a",
+    explicacao:
+      "Por padrão, as colunas do Excel são identificadas por letras no alto da planilha. Os números ficam na lateral e identificam as linhas.",
   },
   {
     id: "q4",
@@ -42,6 +48,8 @@ export default [
       { id: "d", texto: "Nomes de pessoas" },
     ],
     correta: "a",
+    explicacao:
+      "Cada linha tem um número, mostrado na lateral da planilha. As letras identificam as colunas.",
   },
   {
     id: "q5",
@@ -53,5 +61,7 @@ export default [
       { id: "d", texto: "Banco de dados externo" },
     ],
     correta: "a",
+    explicacao:
+      "O arquivo do Excel se chama pasta de trabalho e pode reunir várias planilhas. Cada planilha aparece em uma aba na parte de baixo da tela.",
   },
 ];

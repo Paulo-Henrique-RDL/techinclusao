@@ -9,6 +9,8 @@ export default [
       { id: "d", texto: "<data>" },
     ],
     correta: "a",
+    explicacao:
+      "A tag <form> cria o formulário e reúne seus campos e botões. As outras opções não criam um formulário no HTML.",
   },
   {
     id: "q2",
@@ -20,6 +22,8 @@ export default [
       { id: "d", texto: "<write>" },
     ],
     correta: "a",
+    explicacao:
+      "A tag <input> cria um campo, e type=\"text\" diz que ele recebe texto simples. As outras opções não são tags do HTML.",
   },
   {
     id: "q3",
@@ -31,6 +35,8 @@ export default [
       { id: "d", texto: "<ok>" },
     ],
     correta: "a",
+    explicacao:
+      "O type=\"submit\" faz o botão enviar os dados do formulário. As outras opções não são tags do HTML.",
   },
   {
     id: "q4",
@@ -42,6 +48,8 @@ export default [
       { id: "d", texto: "<input type=\"key\">" },
     ],
     correta: "a",
+    explicacao:
+      "O type=\"password\" esconde na tela o que a pessoa digita. Já o type=\"hidden\" esconde o campo inteiro, então não serve para digitar a senha.",
   },
   {
     id: "q5",
@@ -53,5 +61,7 @@ export default [
       { id: "d", texto: "Definir a cor de fundo" },
     ],
     correta: "a",
+    explicacao:
+      "<label> dá nome a um campo, por exemplo \"E-mail\". Ligado ao campo, ele ajuda quem usa leitor de tela. Quem envia os dados é o botão de envio.",
   },
 ];

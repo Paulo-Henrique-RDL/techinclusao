@@ -9,6 +9,8 @@ export default [
       { id: "d", texto: "<div-p>" },
     ],
     correta: "a",
+    explicacao:
+      "A tag <p> cria um parágrafo. O nome vem da palavra inglesa \"paragraph\". As outras opções não são tags do HTML.",
   },
   {
     id: "q2",
@@ -20,6 +22,8 @@ export default [
       { id: "d", texto: "<header-1>" },
     ],
     correta: "a",
+    explicacao:
+      "<h1> é o título principal da página. O número indica o nível, e 1 é o mais importante. As outras opções não existem no HTML.",
   },
   {
     id: "q3",
@@ -31,6 +35,8 @@ export default [
       { id: "d", texto: "Não existe limite" },
     ],
     correta: "a",
+    explicacao:
+      "O HTML tem seis níveis de título, de <h1> a <h6>. O <h1> é o mais importante, e o <h6> é o último nível.",
   },
   {
     id: "q4",
@@ -42,6 +48,8 @@ export default [
       { id: "d", texto: "<list>" },
     ],
     correta: "a",
+    explicacao:
+      "<ul> cria uma lista com marcadores, em que a ordem não importa. <ol> também existe, mas cria uma lista numerada.",
   },
   {
     id: "q5",
@@ -53,5 +61,7 @@ export default [
       { id: "d", texto: "<td>" },
     ],
     correta: "a",
+    explicacao:
+      "Cada item da lista fica em uma tag <li>. A tag <td> também existe, mas serve para células de tabela.",
   },
 ];

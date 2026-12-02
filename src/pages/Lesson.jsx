@@ -4,8 +4,10 @@ import { findLesson } from "../data/course.js";
 import { videoDaAula } from "../data/videos.js";
 import { questionBanksByLesson } from "../data/questions/index.js";
 import { VideoPlayer } from "../components/VideoPlayer.jsx";
-import { Quiz } from "../components/Quiz.jsx";
+import { Exercicio } from "../components/Exercicio.jsx";
 import { QuizResult } from "../components/QuizResult.jsx";
+import { IconeConcluido } from "../components/IconesStatus.jsx";
+import { moduleTheme } from "../styles/moduleTheme.js";
 import { IconeCurso } from "../components/IconeCurso.jsx";
 import { useCourseState } from "../state/useCourseState.js";
 import { buildQuizSession } from "../lib/quiz.js";
@@ -34,7 +36,10 @@ function ConteudoDaAula() {
   const exercicioVisivelAntesRef = useRef(null);
 
   const quizSession = useMemo(
-    () => (questionBank ? buildQuizSession(questionBank, QUESTIONS_PER_LESSON_QUIZ) : []),
+    () =>
+      questionBank
+        ? buildQuizSession(questionBank, QUESTIONS_PER_LESSON_QUIZ, { comExplicacao: true })
+        : [],
     [lessonId, quizAttempt],
   );
 
@@ -71,6 +76,7 @@ function ConteudoDaAula() {
     return <Navigate to="/grade" replace />;
   }
 
+  const theme = moduleTheme[moduleId];
   const lessonNumber = courseModule.lessons.findIndex((item) => item.id === lessonId) + 1;
   const videoId = videoDaAula(lessonId);
 
@@ -113,7 +119,7 @@ function ConteudoDaAula() {
       <div
         className={`lg:grid lg:flex-1 lg:content-center lg:gap-x-6 ${
           comAtividade
-            ? "lg:grid-cols-[1fr_1.35fr] lg:grid-rows-[auto_1fr] lg:items-start"
+            ? `lg:items-start ${quizResult ? "lg:grid-cols-[1.25fr_1fr]" : "lg:grid-cols-[1fr_1.35fr] lg:grid-rows-[auto_1fr]"}`
             : "lg:mx-auto lg:w-[min(100%,(100vh-15.4rem)*16/9)] lg:grid-cols-[1fr_auto] lg:items-center"
         }`}
       >
@@ -128,10 +134,18 @@ function ConteudoDaAula() {
           <header className="mb-6 mt-3 flex items-center gap-4 lg:mb-4">
             <IconeCurso id={moduleId} className="h-16 w-16" />
             <div className="min-w-0">
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <p className="font-mono text-sm text-muted">
                   Aula {lessonNumber} de {courseModule.lessons.length}
                 </p>
+                {emRevisao && (
+                  <p
+                    className={`flex animate-surgir items-center gap-1.5 text-sm font-medium ${theme.text}`}
+                  >
+                    <IconeConcluido />
+                    Aula concluída
+                  </p>
+                )}
               </div>
               <h1 className="mt-1 font-display text-3xl font-black tracking-tight text-ink">
                 {lesson.titulo}
@@ -159,28 +173,31 @@ function ConteudoDaAula() {
         <section
           ref={exercicioRef}
           className={`mt-10 scroll-mt-6 lg:col-start-2 lg:row-start-1 lg:mt-0 ${
-            comAtividade ? "lg:row-span-2" : "lg:mb-4 lg:max-w-[29rem]"
+            mostrarExercicio
+              ? "lg:row-span-2"
+              : quizResult
+                ? "lg:!row-start-2 lg:self-stretch lg:[&>div]:h-full"
+                : "lg:mb-4 lg:max-w-[29rem]"
           }`}
         >
           {emRevisao && !mostrarExercicio && !quizResult && (
-            <div className="animate-surgir rounded-lg border border-line bg-surface p-5 sm:p-6 lg:px-4 lg:py-3">
-              <p className="font-display text-lg font-bold text-success">Aula concluída</p>
+            <div className="animate-surgir">
               <p className="mt-1 text-base text-muted lg:hidden">
                 Você já passou nesta aula. Reveja o vídeo quantas vezes quiser — o exercício só se
                 você quiser treinar de novo.
               </p>
-              <div className="mt-4 flex flex-wrap gap-3 lg:mt-2 lg:flex-nowrap">
+              <div className="mt-4 flex flex-wrap gap-3 lg:mt-0 lg:flex-nowrap">
                 <button
                   type="button"
                   onClick={refazerExercicio}
-                  className="min-h-11 rounded border border-line bg-canvas px-5 py-2.5 font-display font-bold lg:px-4 lg:whitespace-nowrap text-ink transition-colors hover:border-ink"
+                  className="min-h-11 rounded border border-ink bg-transparent px-5 py-2.5 font-display font-bold lg:px-4 lg:whitespace-nowrap text-ink transition-colors hover:bg-ink/10"
                 >
                   Refazer o exercício
                 </button>
                 <button
                   type="button"
                   onClick={goToNext}
-                  className="min-h-11 rounded bg-ink px-5 py-2.5 font-display font-bold lg:px-4 lg:whitespace-nowrap text-white transition-colors hover:bg-ink/85"
+                  className={`min-h-11 rounded px-5 py-2.5 font-display font-bold text-white transition-opacity hover:opacity-90 lg:whitespace-nowrap lg:px-4 ${theme.fill}`}
                 >
                   Continuar de onde parei
                 </button>
@@ -199,7 +216,7 @@ function ConteudoDaAula() {
               <h2 className="mb-2 font-display text-xl font-bold tracking-tight text-ink">
                 {emRevisao ? "Exercício — só para treinar" : "Exercício da aula"}
               </h2>
-              <Quiz
+              <Exercicio
                 key={quizAttempt}
                 moduleId={moduleId}
                 session={quizSession}
@@ -211,6 +228,8 @@ function ConteudoDaAula() {
           {quizResult && (
             <QuizResult
               result={quizResult}
+              moduleId={moduleId}
+              icone={<IconeConcluido className="h-8 w-8" />}
               titulo={quizResult.passed ? "Aula concluída" : "Quase lá"}
               descricao={
                 quizResult.passed
@@ -222,7 +241,7 @@ function ConteudoDaAula() {
                 <button
                   type="button"
                   onClick={goToNext}
-                  className="min-h-11 rounded bg-ink px-6 py-3 font-display font-bold text-white transition-colors hover:bg-ink/85"
+                  className="min-h-11 rounded bg-ink px-6 py-3 lg:px-2.5 lg:text-[0.9rem] lg:whitespace-nowrap lg:py-2 font-display font-bold text-white transition-colors hover:bg-ink/85"
                 >
                   Continuar
                 </button>
@@ -231,7 +250,7 @@ function ConteudoDaAula() {
                   <button
                     type="button"
                     onClick={handleRetry}
-                    className="min-h-11 rounded bg-ink px-6 py-3 font-display font-bold text-white transition-colors hover:bg-ink/85"
+                    className="min-h-11 rounded bg-ink px-6 py-3 lg:px-2.5 lg:text-[0.9rem] lg:whitespace-nowrap lg:py-2 font-display font-bold text-white transition-colors hover:bg-ink/85"
                   >
                     Tentar novamente
                   </button>
@@ -239,7 +258,7 @@ function ConteudoDaAula() {
                     <button
                       type="button"
                       onClick={goToNext}
-                      className="min-h-11 rounded border border-line bg-canvas px-6 py-3 font-display font-bold text-ink transition-colors hover:border-ink"
+                      className="min-h-11 rounded border border-line bg-canvas px-6 py-3 lg:px-2.5 lg:text-[0.9rem] lg:whitespace-nowrap lg:py-2 font-display font-bold text-ink transition-colors hover:border-ink"
                     >
                       Continuar de onde parei
                     </button>

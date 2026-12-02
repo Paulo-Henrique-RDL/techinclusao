@@ -1,6 +1,7 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import { COURSE } from "../data/course.js";
 import { LessonList } from "../components/LessonList.jsx";
+import { IconeAprovado } from "../components/IconesStatus.jsx";
 import { IconeCurso } from "../components/IconeCurso.jsx";
 import { moduleTheme } from "../styles/moduleTheme.js";
 import { useCourseState } from "../state/useCourseState.js";
@@ -21,7 +22,10 @@ function ExamPanel({ courseModule, state, onRetake }) {
   if (isModuleApproved(state, courseModule.id)) {
     return (
       <div className="rounded-lg border border-line bg-surface p-6">
-        <p className="font-display text-lg font-bold text-success">Curso concluído</p>
+        <p className={`flex items-center gap-2 font-display text-lg font-bold ${theme.text}`}>
+          <IconeAprovado className="h-8 w-8" />
+          Curso concluído
+        </p>
         <p className="mt-1 text-base text-muted">
           Você foi aprovado na prova com {Math.round(exam.bestScore * 100)}%.
         </p>

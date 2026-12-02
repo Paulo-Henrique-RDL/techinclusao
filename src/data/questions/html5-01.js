@@ -9,6 +9,8 @@ export default [
       { id: "d", texto: "Um antivírus" },
     ],
     correta: "a",
+    explicacao:
+      "A Web é um conjunto de páginas ligadas umas às outras por links. Usamos a internet para acessá-las. Ela não é um programa, um cabo ou um antivírus.",
   },
   {
     id: "q2",
@@ -20,6 +22,8 @@ export default [
       { id: "d", texto: "Um navegador de internet" },
     ],
     correta: "a",
+    explicacao:
+      "HTML é a linguagem que organiza o conteúdo da página, como títulos, textos e imagens. O navegador é o programa que lê o HTML e mostra a página.",
   },
   {
     id: "q3",
@@ -31,6 +35,8 @@ export default [
       { id: "d", texto: "Um endereço de e-mail" },
     ],
     correta: "a",
+    explicacao:
+      "A tag marca o que cada parte da página é. Por exemplo, <p> marca um parágrafo. Imagens e músicas são arquivos que podem aparecer na página.",
   },
   {
     id: "q4",
@@ -42,6 +48,8 @@ export default [
       { id: "d", texto: "<page>" },
     ],
     correta: "a",
+    explicacao:
+      "<!DOCTYPE html> vem na primeira linha e avisa ao navegador que a página usa HTML atual. As outras opções não são a declaração do HTML.",
   },
   {
     id: "q5",
@@ -53,5 +61,7 @@ export default [
       { id: "d", texto: "<title>" },
     ],
     correta: "a",
+    explicacao:
+      "O que aparece dentro da página fica no <body>. O <head> guarda informações sobre ela, como as de <meta> e <title>. O <title> aparece na aba do navegador.",
   },
 ];

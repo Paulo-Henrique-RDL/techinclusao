@@ -9,6 +9,8 @@ export default [
       { id: "d", texto: "<url>" },
     ],
     correta: "a",
+    explicacao:
+      "A tag <a> cria o link, e o href diz para onde ele leva. As outras opções não são tags do HTML.",
   },
   {
     id: "q2",
@@ -20,6 +22,8 @@ export default [
       { id: "d", texto: "O idioma da página" },
     ],
     correta: "a",
+    explicacao:
+      "O href guarda o endereço que abre quando a pessoa clica no link. Cor e tamanho da letra são definidos com CSS.",
   },
   {
     id: "q3",
@@ -31,6 +35,8 @@ export default [
       { id: "d", texto: "Um vídeo" },
     ],
     correta: "a",
+    explicacao:
+      "<nav> marca a parte da página que reúne links de navegação, como o menu. Para imagem, formulário e vídeo, usamos outras tags.",
   },
   {
     id: "q4",
@@ -42,6 +48,8 @@ export default [
       { id: "d", texto: "Um botão" },
     ],
     correta: "a",
+    explicacao:
+      "<header> marca o cabeçalho, que fica no início de uma página ou seção e costuma ter título ou logo. Para o rodapé, usamos <footer>.",
   },
   {
     id: "q5",
@@ -53,5 +61,7 @@ export default [
       { id: "d", texto: "Um vídeo em destaque" },
     ],
     correta: "a",
+    explicacao:
+      "<footer> marca o rodapé, que costuma ter contatos e direitos autorais. Para o menu principal, a tag indicada é <nav>.",
   },
 ];
