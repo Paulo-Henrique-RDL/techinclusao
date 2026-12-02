@@ -4,6 +4,7 @@ import { COURSE } from "../data/course.js";
 import { getModuleQuestionBank } from "../data/questions/index.js";
 import { Quiz } from "../components/Quiz.jsx";
 import { QuizResult } from "../components/QuizResult.jsx";
+import { IconeAprovado } from "../components/IconesStatus.jsx";
 import { IconeCurso } from "../components/IconeCurso.jsx";
 import { moduleTheme } from "../styles/moduleTheme.js";
 import { useCourseState } from "../state/useCourseState.js";
@@ -96,6 +97,8 @@ function ConteudoDaProva() {
           {cabecalho}
           <QuizResult
             result={result}
+            moduleId={moduleId}
+            icone={<IconeAprovado className="h-9 w-9" />}
             titulo={result.passed ? "Aprovado" : "Você não atingiu 80% desta vez"}
           >
             {result.passed || remaining === 0 ? (

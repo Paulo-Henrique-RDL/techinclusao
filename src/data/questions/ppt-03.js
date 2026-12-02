@@ -9,6 +9,8 @@ export default [
       { id: "d", texto: "O corretor ortográfico" },
     ],
     correta: "a",
+    explicacao:
+      "O painel lateral mostra os slides em tamanho pequeno, na ordem da apresentação. Por ele, é fácil encontrar e mover os slides.",
   },
   {
     id: "q2",
@@ -20,6 +22,8 @@ export default [
       { id: "d", texto: "Só reinstalando o programa" },
     ],
     correta: "a",
+    explicacao:
+      "Clique na miniatura do slide, arraste até a nova posição e solte. Não é preciso apagar nem refazer a apresentação.",
   },
   {
     id: "q3",
@@ -31,6 +35,8 @@ export default [
       { id: "d", texto: "Que os slides sejam apagados" },
     ],
     correta: "a",
+    explicacao:
+      "O tema usa o mesmo conjunto de cores e letras nos slides, o que dá unidade visual. Ele não corrige o texto nem apaga slides.",
   },
   {
     id: "q4",
@@ -42,6 +48,8 @@ export default [
       { id: "d", texto: "Salvar o arquivo em PDF" },
     ],
     correta: "a",
+    explicacao:
+      "As seções separam os slides em grupos, por exemplo um para cada assunto. Elas só organizam: a quantidade de slides continua a mesma.",
   },
   {
     id: "q5",
@@ -53,5 +61,7 @@ export default [
       { id: "d", texto: "Você quer trocar de programa" },
     ],
     correta: "a",
+    explicacao:
+      "Duplicar cria uma cópia do slide com a mesma organização. Depois, basta trocar o conteúdo, sem montar tudo de novo.",
   },
 ];

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { IconeConcluido } from "./IconesStatus.jsx";
 import { moduleTheme } from "../styles/moduleTheme.js";
 import { isLessonApproved, isLessonUnlocked } from "../lib/rules.js";
 
@@ -6,7 +7,12 @@ function LockIcon() {
   return (
     <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4" aria-hidden="true">
       <rect x="4.5" y="9" width="11" height="8" rx="1" stroke="currentColor" strokeWidth="1.6" />
-      <path d="M6.5 9V6.5a3.5 3.5 0 0 1 7 0V9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <path
+        d="M6.5 9V6.5a3.5 3.5 0 0 1 7 0V9"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
@@ -53,7 +59,10 @@ export function LessonList({ courseModule, state }) {
             {marker}
             <span className="min-w-0 flex-1">
               <span className="block text-lg font-medium text-ink">{lesson.titulo}</span>
-              <span className="mt-0.5 block text-sm text-muted">
+              <span
+                className={`mt-0.5 flex items-center gap-1.5 text-sm ${approved ? `font-medium ${theme.text}` : "text-muted"}`}
+              >
+                {approved && <IconeConcluido className="h-4 w-4" />}
                 {approved ? "Concluída" : unlocked ? "Disponível" : "Conclua a aula anterior"}
               </span>
             </span>
@@ -70,7 +79,10 @@ export function LessonList({ courseModule, state }) {
                 {body}
               </Link>
             ) : (
-              <div aria-disabled="true" className="flex items-center h-full gap-4 bg-surface/60 px-4 py-3">
+              <div
+                aria-disabled="true"
+                className="flex items-center h-full gap-4 bg-surface/60 px-4 py-3"
+              >
                 {body}
               </div>
             )}

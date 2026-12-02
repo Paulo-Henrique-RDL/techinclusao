@@ -9,6 +9,8 @@ export default [
       { id: "d", texto: "Corrigir erros de digitação" },
     ],
     correta: "a",
+    explicacao:
+      "Os estilos de título mostram o que é seção principal e o que é subseção. Com eles, o Word também consegue montar um sumário automático.",
   },
   {
     id: "q2",
@@ -20,6 +22,8 @@ export default [
       { id: "d", texto: "Um corretor de gramática" },
     ],
     correta: "a",
+    explicacao:
+      "O sumário automático lista os títulos do documento e a página de cada um. O Word monta essa lista a partir dos estilos de título.",
   },
   {
     id: "q3",
@@ -31,6 +35,8 @@ export default [
       { id: "d", texto: "Trocar o idioma do texto" },
     ],
     correta: "a",
+    explicacao:
+      "A quebra de página faz o que vem depois dela começar em uma nova página. Ela não apaga nem salva nada.",
   },
   {
     id: "q4",
@@ -42,6 +48,8 @@ export default [
       { id: "d", texto: "Dentro das tabelas" },
     ],
     correta: "a",
+    explicacao:
+      "O cabeçalho fica no topo e o rodapé fica na base da página. Eles servem para informações que se repetem, como o nome do trabalho ou o número da página.",
   },
   {
     id: "q5",
@@ -53,5 +61,7 @@ export default [
       { id: "d", texto: "Verificar a ortografia" },
     ],
     correta: "a",
+    explicacao:
+      "As colunas dividem o texto em blocos lado a lado, como em um jornal. Elas mudam a organização do texto, não a numeração nem a ortografia.",
   },
 ];

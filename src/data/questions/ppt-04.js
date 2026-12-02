@@ -9,6 +9,8 @@ export default [
       { id: "d", texto: "Salva a apresentação" },
     ],
     correta: "a",
+    explicacao:
+      "A transição é o efeito que aparece na passagem de um slide para outro. Ela não apaga, não corrige e não salva nada.",
   },
   {
     id: "q2",
@@ -20,6 +22,8 @@ export default [
       { id: "d", texto: "Um novo slide" },
     ],
     correta: "a",
+    explicacao:
+      "A animação define como um elemento, como um texto ou uma imagem, entra, se move ou sai do slide. Ela não cria um novo slide.",
   },
   {
     id: "q3",
@@ -31,6 +35,8 @@ export default [
       { id: "d", texto: "Não faz diferença nenhuma" },
     ],
     correta: "a",
+    explicacao:
+      "Efeitos demais tiram a atenção do que você quer dizer. Não há proibição: o melhor é usar só os que ajudam a explicar.",
   },
   {
     id: "q4",
@@ -42,6 +48,8 @@ export default [
       { id: "d", texto: "Criar uma tabela" },
     ],
     correta: "a",
+    explicacao:
+      "O vídeo no slide mostra imagens em movimento sem sair da apresentação. Ele não apaga o slide nem substitui o PowerPoint.",
   },
   {
     id: "q5",
@@ -53,5 +61,7 @@ export default [
       { id: "d", texto: "Corrigir a ortografia" },
     ],
     correta: "a",
+    explicacao:
+      "Esse modo mostra os slides em tela cheia, como o público vai ver. Para mudar os textos, use o modo de edição.",
   },
 ];

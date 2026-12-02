@@ -15,7 +15,6 @@ export default {
         html5: "#8C4BC7",
         css3: "#0E7490",
 
-        success: "#15803D",
         alert: "#B91C1C",
       },
       fontFamily: {

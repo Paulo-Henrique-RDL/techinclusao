@@ -9,6 +9,8 @@ export default [
       { id: "d", texto: "Apaga valores duplicados" },
     ],
     correta: "a",
+    explicacao:
+      "A função SOMA soma os números das células escolhidas. Por exemplo, =SOMA(A1:A5) soma os valores de A1 até A5.",
   },
   {
     id: "q2",
@@ -20,6 +22,8 @@ export default [
       { id: "d", texto: "=MÁXIMO(intervalo)" },
     ],
     correta: "a",
+    explicacao:
+      "A função MÉDIA soma os valores e divide o total pela quantidade de números. SOMA só soma, CONT.SE conta e MÁXIMO mostra o maior valor.",
   },
   {
     id: "q3",
@@ -31,6 +35,8 @@ export default [
       { id: "d", texto: "Formatar a célula" },
     ],
     correta: "a",
+    explicacao:
+      "A função MÁXIMO mostra o maior número do intervalo. Entre 4, 9 e 7, por exemplo, o resultado é 9. Ela não soma nem conta os valores.",
   },
   {
     id: "q4",
@@ -42,6 +48,8 @@ export default [
       { id: "d", texto: "Apagar linhas vazias" },
     ],
     correta: "a",
+    explicacao:
+      "A função SE faz um teste e mostra um resultado se for verdadeiro e outro se for falso. Por exemplo, ela pode mostrar \"Aprovado\" ou \"Reprovado\".",
   },
   {
     id: "q5",
@@ -53,5 +61,7 @@ export default [
       { id: "d", texto: "Inserir um gráfico" },
     ],
     correta: "a",
+    explicacao:
+      "CONT.SE conta só as células que seguem a condição escolhida. Por exemplo, pode contar quantas notas são maiores que 7.",
   },
 ];

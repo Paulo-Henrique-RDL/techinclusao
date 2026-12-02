@@ -9,6 +9,8 @@ export default [
       { id: "d", texto: "&" },
     ],
     correta: "a",
+    explicacao:
+      "O ponto indica uma classe. Por exemplo, .aviso vale para os elementos com class=\"aviso\". O símbolo # indica um id.",
   },
   {
     id: "q2",
@@ -20,6 +22,8 @@ export default [
       { id: "d", texto: "*" },
     ],
     correta: "a",
+    explicacao:
+      "O símbolo # indica um id. Por exemplo, #menu vale para o elemento com id=\"menu\". O ponto indica uma classe.",
   },
   {
     id: "q3",
@@ -31,6 +35,8 @@ export default [
       { id: "d", texto: "background" },
     ],
     correta: "a",
+    explicacao:
+      "No CSS, a propriedade color define a cor do texto. A propriedade background cuida do fundo. As outras opções não existem no CSS.",
   },
   {
     id: "q4",
@@ -42,6 +48,8 @@ export default [
       { id: "d", texto: "style-font" },
     ],
     correta: "a",
+    explicacao:
+      "A propriedade font-family define a fonte do texto, como Arial. As outras opções não são propriedades do CSS.",
   },
   {
     id: "q5",
@@ -53,5 +61,7 @@ export default [
       { id: "d", texto: "fill-color" },
     ],
     correta: "a",
+    explicacao:
+      "A propriedade background-color define a cor de fundo. Em inglês, \"background\" significa fundo. As outras opções não são propriedades do CSS.",
   },
 ];

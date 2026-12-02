@@ -9,6 +9,8 @@ export default [
       { id: "d", texto: "<src>" },
     ],
     correta: "a",
+    explicacao:
+      "A tag <img> coloca uma imagem na página. O src é usado dentro dela para indicar o arquivo, mas não é uma tag.",
   },
   {
     id: "q2",
@@ -20,6 +22,8 @@ export default [
       { id: "d", texto: "Criar um link automático" },
     ],
     correta: "a",
+    explicacao:
+      "O alt descreve a imagem para quem usa leitor de tela. Esse texto também aparece se a imagem não carregar. Ele não muda cor nem tamanho.",
   },
   {
     id: "q3",
@@ -31,6 +35,8 @@ export default [
       { id: "d", texto: "A cor de fundo" },
     ],
     correta: "a",
+    explicacao:
+      "O src diz ao navegador onde está o arquivo da imagem. O texto alternativo fica em outro atributo, o alt.",
   },
   {
     id: "q4",
@@ -42,6 +48,8 @@ export default [
       { id: "d", texto: "<film>" },
     ],
     correta: "a",
+    explicacao:
+      "A tag <video> coloca um vídeo na página. As outras opções não são tags do HTML.",
   },
   {
     id: "q5",
@@ -53,5 +61,7 @@ export default [
       { id: "d", texto: "<mp3>" },
     ],
     correta: "a",
+    explicacao:
+      "A tag <audio> coloca um som na página. MP3 é um formato de arquivo de áudio, e não uma tag do HTML.",
   },
 ];

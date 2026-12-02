@@ -9,6 +9,8 @@ export default [
       { id: "d", texto: "Enviar e-mails" },
     ],
     correta: "a",
+    explicacao:
+      "O PowerPoint cria apresentações formadas por slides. Para planilhas, textos longos e e-mails, há programas mais indicados.",
   },
   {
     id: "q2",
@@ -20,6 +22,8 @@ export default [
       { id: "d", texto: "Um arquivo de vídeo" },
     ],
     correta: "a",
+    explicacao:
+      "Slide é cada tela da apresentação. Ele pode conter textos, imagens, gráficos e vídeos, mas não é o mesmo que esses elementos.",
   },
   {
     id: "q3",
@@ -31,6 +35,8 @@ export default [
       { id: "d", texto: "Nada, é melhor improvisar" },
     ],
     correta: "a",
+    explicacao:
+      "Saber a mensagem principal e a ordem das ideias ajuda a decidir o que entra em cada slide. Improvisar aumenta a chance de esquecer algo importante.",
   },
   {
     id: "q4",
@@ -42,6 +48,8 @@ export default [
       { id: "d", texto: "Criar uma tabela" },
     ],
     correta: "a",
+    explicacao:
+      "O modelo já traz cores, letras e posições prontas para você começar. Ele não salva o arquivo nem corrige o texto.",
   },
   {
     id: "q5",
@@ -53,5 +61,7 @@ export default [
       { id: "d", texto: "Nunca usar imagens" },
     ],
     correta: "a",
+    explicacao:
+      "Slides com pouco texto são mais fáceis de ler enquanto alguém fala. Texto demais e muitas fontes diferentes atrapalham a leitura.",
   },
 ];

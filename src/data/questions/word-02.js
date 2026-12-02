@@ -3,12 +3,14 @@ export default [
     id: "q1",
     enunciado: "Para deixar um texto em negrito, qual atalho é usado?",
     alternativas: [
-      { id: "a", texto: "Ctrl+N (ou Ctrl+B, dependendo do idioma)" },
+      { id: "a", texto: "Ctrl+N (ou Ctrl+B, no Word em inglês)" },
       { id: "b", texto: "Ctrl+I" },
       { id: "c", texto: "Ctrl+U" },
       { id: "d", texto: "Ctrl+T" },
     ],
     correta: "a",
+    explicacao:
+      "No Word em português, o atalho do negrito é Ctrl+N. Em inglês, é Ctrl+B. As outras opções não aplicam negrito: Ctrl+I, por exemplo, deixa o texto em itálico.",
   },
   {
     id: "q2",
@@ -20,6 +22,8 @@ export default [
       { id: "d", texto: "Aumenta o tamanho da fonte" },
     ],
     correta: "a",
+    explicacao:
+      "Centralizar coloca cada linha no meio do espaço entre as margens. O texto não é apagado e as letras continuam do mesmo tamanho.",
   },
   {
     id: "q3",
@@ -31,6 +35,8 @@ export default [
       { id: "d", texto: "Apenas na impressão" },
     ],
     correta: "a",
+    explicacao:
+      "O tamanho da letra fica no grupo Fonte, na aba Página Inicial. Ele aparece como um número, por exemplo 11 ou 12. O menu Arquivo cuida de ações como abrir e salvar.",
   },
   {
     id: "q4",
@@ -42,6 +48,8 @@ export default [
       { id: "d", texto: "Nada, a formatação é automática" },
     ],
     correta: "a",
+    explicacao:
+      "O Word precisa saber qual parte você quer mudar. Por isso, selecione o trecho antes de aplicar negrito, cor ou outra formatação.",
   },
   {
     id: "q5",
@@ -53,5 +61,7 @@ export default [
       { id: "d", texto: "Contar palavras" },
     ],
     correta: "a",
+    explicacao:
+      "O marca-texto coloca uma cor atrás das palavras, como uma caneta marca-texto no papel. Ele só destaca: não apaga nem conta palavras.",
   },
 ];

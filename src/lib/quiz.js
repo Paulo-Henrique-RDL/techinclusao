@@ -7,13 +7,15 @@ function shuffle(list) {
   return copy;
 }
 
-export function buildQuizSession(questionBank, count) {
+// A explicação só entra nos exercícios; a prova não pode revelar respostas.
+export function buildQuizSession(questionBank, count, { comExplicacao = false } = {}) {
   const chosen = shuffle(questionBank).slice(0, Math.min(count, questionBank.length));
   return chosen.map((question) => ({
     id: question.id,
     enunciado: question.enunciado,
     correta: question.correta,
     alternativas: shuffle(question.alternativas),
+    ...(comExplicacao && { explicacao: question.explicacao }),
   }));
 }
 

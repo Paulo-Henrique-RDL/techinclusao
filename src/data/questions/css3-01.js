@@ -9,6 +9,8 @@ export default [
       { id: "d", texto: "Enviar formulários" },
     ],
     correta: "a",
+    explicacao:
+      "O CSS cuida da aparência da página, como cores, letras e espaços. Quem organiza o conteúdo e cria os formulários é o HTML.",
   },
   {
     id: "q2",
@@ -20,6 +22,8 @@ export default [
       { id: "d", texto: "Content Style Script" },
     ],
     correta: "a",
+    explicacao:
+      "CSS vem de Cascading Style Sheets, que em português significa \"folhas de estilo em cascata\". As outras têm as mesmas iniciais, mas não são o nome real.",
   },
   {
     id: "q3",
@@ -31,6 +35,8 @@ export default [
       { id: "d", texto: "<import>estilo.css</import>" },
     ],
     correta: "a",
+    explicacao:
+      "A tag <link> liga a página ao arquivo CSS: rel diz que é uma folha de estilo e href diz onde ela está. As outras opções não são tags do HTML.",
   },
   {
     id: "q4",
@@ -42,6 +48,8 @@ export default [
       { id: "d", texto: "Um link para outra página" },
     ],
     correta: "a",
+    explicacao:
+      "O seletor diz o que será estilizado. As declarações, entre chaves, dizem como. Por exemplo, em p { color: red; }, o seletor é p.",
   },
   {
     id: "q5",
@@ -53,5 +61,7 @@ export default [
       { id: "d", texto: "Com animações automáticas" },
     ],
     correta: "a",
+    explicacao:
+      "Sem CSS próprio, o navegador usa seu estilo padrão. A página abre e mostra o conteúdo com uma aparência simples.",
   },
 ];
