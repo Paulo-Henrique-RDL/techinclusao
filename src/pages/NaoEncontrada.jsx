@@ -6,7 +6,7 @@ export default function NaoEncontrada() {
   const destino = status === "signed_in" ? "/grade" : "/";
 
   return (
-    <div className="mx-auto flex min-h-[60vh] max-w-md flex-col justify-center gap-3 px-4 text-center">
+    <div className="mx-auto flex w-full min-h-[60vh] max-w-md flex-col justify-center gap-3 px-4 text-center">
       <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">Endereço não existe</p>
       <h1 className="font-display text-3xl font-black tracking-tight text-ink">
         Não encontramos esta página

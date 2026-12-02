@@ -21,49 +21,75 @@ function loadYouTubeApi() {
   return apiLoadPromise;
 }
 
-export function useYouTubePlayer({ youtubeId, initialSeconds, onProgress, onWatchedThreshold }) {
+export function useYouTubePlayer({
+  youtubeId,
+  initialSeconds,
+  onProgress,
+  onWatchedThreshold,
+  onEnded,
+}) {
   const containerRef = useRef(null);
-  const playerRef = useRef(null);
+  const callbacksRef = useRef({});
+
+  useEffect(() => {
+    callbacksRef.current = { onProgress, onWatchedThreshold, onEnded };
+  });
 
   useEffect(() => {
     if (!youtubeId) return undefined;
 
     let cancelled = false;
     let intervalId = null;
+    let player = null;
     let watchedThresholdReached = false;
+    const container = containerRef.current;
+
+    function marcarAssistido() {
+      if (watchedThresholdReached) return;
+      watchedThresholdReached = true;
+      callbacksRef.current.onWatchedThreshold?.();
+    }
 
     loadYouTubeApi().then((YT) => {
-      if (cancelled || !containerRef.current) return;
+      if (cancelled || !container) return;
 
-      playerRef.current = new YT.Player(containerRef.current, {
+      // A API troca este elemento por um iframe, então ele fica fora do controle do React.
+      const alvo = document.createElement("div");
+      container.replaceChildren(alvo);
+
+      player = new YT.Player(alvo, {
         videoId: youtubeId,
+        width: "100%",
+        height: "100%",
         playerVars: { rel: 0, modestbranding: 1 },
         events: {
           onReady: (event) => {
             if (initialSeconds > 5) event.target.seekTo(initialSeconds, true);
           },
+          onStateChange: (event) => {
+            if (cancelled || event.data !== YT.PlayerState.ENDED) return;
+            marcarAssistido();
+            callbacksRef.current.onEnded?.();
+          },
         },
       });
 
       intervalId = window.setInterval(() => {
-        const player = playerRef.current;
-        if (!player || typeof player.getCurrentTime !== "function") return;
+        if (typeof player?.getCurrentTime !== "function") return;
         const currentTime = player.getCurrentTime();
         const duration = player.getDuration();
         if (!duration) return;
 
-        onProgress(Math.floor(currentTime));
-        if (!watchedThresholdReached && currentTime / duration >= WATCHED_THRESHOLD) {
-          watchedThresholdReached = true;
-          onWatchedThreshold();
-        }
+        callbacksRef.current.onProgress?.(Math.floor(currentTime));
+        if (currentTime / duration >= WATCHED_THRESHOLD) marcarAssistido();
       }, VIDEO_PROGRESS_DEBOUNCE_MS);
     });
 
     return () => {
       cancelled = true;
       if (intervalId) window.clearInterval(intervalId);
-      playerRef.current?.destroy?.();
+      player?.destroy?.();
+      container?.replaceChildren();
     };
   }, [youtubeId]);
 

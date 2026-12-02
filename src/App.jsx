@@ -7,6 +7,7 @@ import Lesson from "./pages/Lesson.jsx";
 import ModuleExam from "./pages/ModuleExam.jsx";
 import Result from "./pages/Result.jsx";
 import NaoEncontrada from "./pages/NaoEncontrada.jsx";
+import { RolarAoTopo } from "./components/RolarAoTopo.jsx";
 import { GraoDoPapel } from "./components/GraoDoPapel.jsx";
 import { RequireAuth } from "./routes/RequireAuth.jsx";
 import { RequireUnlock } from "./routes/RequireUnlock.jsx";
@@ -28,7 +29,7 @@ function Cabecalho() {
 
   return (
     <header className="relative bg-ink">
-      <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-4">
+      <div className="mx-auto flex max-w-[76rem] items-center gap-3 px-4 py-4 lg:px-8 lg:py-3">
         <Link
           to={user ? "/grade" : "/"}
           className="font-display text-lg font-black tracking-tight text-white"
@@ -41,11 +42,11 @@ function Cabecalho() {
 
         {user ? (
           <div className="ml-auto flex items-center gap-4">
-            <span className="hidden text-sm text-white/70 sm:inline">{user.nome}</span>
+            <span className="hidden text-base text-white/70 sm:inline">{user.nome}</span>
             <button
               type="button"
               onClick={sair}
-              className="font-mono text-xs uppercase tracking-widest text-white/70 transition-colors hover:text-white"
+              className="font-mono text-sm uppercase tracking-widest text-white/70 transition-colors hover:text-white"
             >
               Sair
             </button>
@@ -55,13 +56,13 @@ function Cabecalho() {
             <div className="ml-auto flex items-center gap-2">
               <Link
                 to="/entrar"
-                className="px-3 py-2 font-display text-sm font-bold text-white/80 transition-colors hover:text-white"
+                className="px-3 py-2 font-display text-base font-bold text-white/80 transition-colors hover:text-white"
               >
                 Entrar
               </Link>
               <Link
                 to="/criar-conta"
-                className="min-h-10 rounded bg-white px-4 py-2 font-display text-sm font-bold text-ink transition-opacity hover:opacity-90"
+                className="min-h-10 rounded bg-white px-4 py-2 font-display text-base font-bold text-ink transition-opacity hover:opacity-90"
               >
                 Criar conta
               </Link>
@@ -76,6 +77,7 @@ function Cabecalho() {
 export default function App() {
   return (
     <div className="flex min-h-screen flex-col">
+      <RolarAoTopo />
       <GraoDoPapel />
 
       <a
@@ -87,7 +89,7 @@ export default function App() {
 
       <Cabecalho />
 
-      <main id="conteudo-principal" className="relative flex-1">
+      <main id="conteudo-principal" className="relative flex flex-1 flex-col">
         <Routes>
           <Route path="/" element={<Inicio />} />
           <Route path="/entrar" element={<Entrar />} />
@@ -142,7 +144,7 @@ export default function App() {
         </Routes>
       </main>
 
-      <footer className="relative border-t border-line py-6 text-center font-mono text-xs text-muted">
+      <footer className="relative border-t border-line px-4 py-6 text-center lg:py-2 font-mono text-sm text-muted">
         Projeto de extensão TechInclusão — capacitação digital gratuita
       </footer>
     </div>

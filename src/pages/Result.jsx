@@ -13,10 +13,10 @@ export default function Result() {
     COURSE.modules.length;
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:py-14">
-      <header className="mb-8">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">Grade completa</p>
-        <h1 className="mt-2 font-display text-4xl font-black tracking-tight text-ink sm:text-5xl">
+    <div className="mx-auto w-full max-w-[76rem] px-4 py-10 sm:py-14 lg:flex lg:flex-1 lg:flex-col lg:px-8 lg:py-6">
+      <header className="mb-8 lg:mb-5">
+        <p className="font-mono text-sm uppercase tracking-[0.2em] text-muted">Grade completa</p>
+        <h1 className="mt-2 font-display text-4xl font-black tracking-tight text-ink sm:text-5xl lg:text-4xl">
           Parabéns, {user.nome}
         </h1>
         <p className="mt-3 max-w-xl text-muted">
@@ -27,8 +27,8 @@ export default function Result() {
 
       <Grade state={state} />
 
-      <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-lg text-xs text-muted">
+      <div className="mt-8 flex lg:mt-5 flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="max-w-xl text-sm text-muted">
           Este reconhecimento é simbólico, sem validade oficial — reflete o progresso registrado
           neste navegador.
         </p>

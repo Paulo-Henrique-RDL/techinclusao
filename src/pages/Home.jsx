@@ -12,15 +12,15 @@ export default function Home() {
   const totalLessons = COURSE.modules.reduce((sum, item) => sum + item.lessons.length, 0);
   const approvedLessons = COURSE.modules.reduce(
     (sum, item) => sum + countApprovedLessons(state, item.id),
-    0
+    0,
   );
   const lastModule = COURSE.modules.find((item) => item.id === state.lastModuleId);
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:py-14">
-      <header className="mb-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+    <div className="mx-auto w-full max-w-[76rem] px-4 py-10 sm:py-14 lg:flex lg:flex-1 lg:flex-col lg:px-8 lg:py-6">
+      <header className="mb-8 lg:mb-5 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">Sua grade</p>
+          <p className="font-mono text-sm uppercase tracking-[0.2em] text-muted">Sua grade</p>
           <h1 className="mt-2 font-display text-3xl font-black tracking-tight text-ink sm:text-4xl">
             Olá, {user.nome}
           </h1>
@@ -34,31 +34,31 @@ export default function Home() {
         </div>
 
         <div className="flex flex-col items-start gap-3 sm:items-end">
-          <p className="font-mono text-sm text-muted">
+          <p className="font-mono text-base text-muted">
             <span className="text-2xl font-medium text-ink">{approvedLessons}</span>
             <span> / {totalLessons} aulas</span>
           </p>
-          {lastModule && (
+          {isCourseComplete(state) ? (
             <Link
-              to={`/modulo/${lastModule.id}`}
-              className="min-h-11 rounded bg-ink px-6 py-3 font-display font-bold text-white transition-colors hover:bg-ink/85"
+              to="/conclusao"
+              className="min-h-11 rounded bg-success px-6 py-3 font-display font-bold text-white transition-opacity hover:opacity-90"
             >
-              Voltar para {lastModule.titulo}
+              Ver conclusão do curso
             </Link>
+          ) : (
+            lastModule && (
+              <Link
+                to={`/modulo/${lastModule.id}`}
+                className="min-h-11 rounded bg-ink px-6 py-3 font-display font-bold text-white transition-colors hover:bg-ink/85"
+              >
+                Voltar para {lastModule.titulo}
+              </Link>
+            )
           )}
         </div>
       </header>
 
       <Grade state={state} />
-
-      {isCourseComplete(state) && (
-        <Link
-          to="/conclusao"
-          className="mt-8 inline-block min-h-11 rounded bg-success px-7 py-3 font-display font-bold text-white transition-opacity hover:opacity-90"
-        >
-          Ver conclusão do curso
-        </Link>
-      )}
     </div>
   );
 }
